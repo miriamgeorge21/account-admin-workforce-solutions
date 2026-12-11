@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miriam George | Account Administrator</title>
+<meta name="description" content="Miriam George, administration and operations coordinator in Dubai. Employee records, operational trackers, SLA service delivery and data quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F5;
+  --card:#FFFFFF;
+  --ink:#13302A;
+  --ink-2:#55665F;
+  --line:#DCE4E1;
+  --accent:#0E7C66;
+  --accent-soft:#DDF0EA;
+  --amber:#B86E0A;
+  --amber-soft:#FBEBD3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17.5px/1.6 "Karla",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;max-width:22ch}
+.lede{color:var(--ink-2);max-width:60ch;margin:14px 0 0}
+section{padding:88px 0;border-top:1px solid var(--line)}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15.5px}
+.top b{font:700 18px "Sora",system-ui,sans-serif}
+.top nav a{color:var(--ink);text-decoration:none;margin-left:22px}
+.top nav a:hover{color:var(--accent);text-decoration:underline}
+
+/* hero */
+.hero{padding:36px 0 80px}
+.hero-text{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(38px,5vw,64px);font-weight:800}
+.hero .intro{font-size:19px;color:var(--ink-2);margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--accent);font-size:16px}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.line{color:var(--accent)}
+.btn.line:hover{background:var(--accent-soft)}
+
+/* lifecycle track */
+.life{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;box-shadow:0 24px 48px -34px rgba(19,48,42,.45)}
+.life-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.life-head h3{font-size:18px;font-weight:700}
+.life-head span{font-size:14px;color:var(--ink-2)}
+.track{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:23px;height:3px;background:var(--line);border-radius:2px}
+.track li{position:relative;text-align:center}
+.stage{appearance:none;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);padding:0 6px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font:700 15px "Sora",system-ui,sans-serif;color:var(--ink-2);position:relative;z-index:1;transition:border-color .2s,background .2s,color .2s}
+.stage .lbl{font-weight:700;font-size:15px;line-height:1.25}
+.stage .mini{font-size:12.5px;color:var(--ink-2)}
+.stage[data-kind="have"] .dot{border-color:var(--accent);color:var(--accent)}
+.stage[data-kind="learn"] .dot{border-color:var(--amber);color:var(--amber);border-style:dashed}
+.stage[aria-selected="true"] .dot{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage[data-kind="learn"][aria-selected="true"] .dot{background:var(--amber);border-color:var(--amber);color:#fff;border-style:solid}
+.stage:hover .lbl{text-decoration:underline}
+.panel{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:12px;padding:16px 18px;background:#F7FAF9;border:1px solid var(--line)}
+.box h4{margin:0 0 6px;font:700 13.5px "Karla",system-ui,sans-serif;color:var(--ink-2)}
+.box p{margin:0;font-size:16px}
+.box.me{background:var(--accent-soft);border-color:#BFE2D7}
+.box.me.learn{background:var(--amber-soft);border-color:#F0D2A6}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--accent)}
+.legend i.l{border:2px dashed var(--amber)}
+
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.fit article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fit .area{font:700 13.5px "Karla",system-ui,sans-serif;color:var(--accent)}
+.fit h3{font-size:19px;margin:6px 0 10px}
+.fit ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15.5px}
+.fit li{margin-bottom:6px}
+
+/* tracker example */
+.tracker{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tracker-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.tracker-head b{font:700 16px "Sora",system-ui,sans-serif}
+.tracker-head span{font-size:14px;color:var(--ink-2)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{text-align:left;font-weight:700;font-size:13px;color:var(--ink-2);padding:10px 20px;background:#F7FAF9;border-bottom:1px solid var(--line)}
+td{padding:11px 20px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.due{background:#EEF1F0;color:var(--ink-2)}
+.age{background:var(--amber-soft);color:var(--amber)}
+tr.esc td{background:#FFFBF4}
+.note{font-size:13.5px;color:var(--ink-2);margin:10px 2px 0}
+
+/* experience */
+.xp{margin-top:40px;display:grid;gap:18px}
+.role{display:grid;grid-template-columns:210px 1fr;gap:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.role .when{font-weight:700;color:var(--accent)}
+.role .org{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.role h3{font-size:22px}
+.role h4{font:700 16px "Karla",system-ui,sans-serif;margin:18px 0 6px;color:var(--accent)}
+.role ul{margin:12px 0 0;padding-left:20px}
+.role li{margin-bottom:7px;font-size:16px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.split h2{font-size:28px}
+.list{list-style:none;padding:0;margin:22px 0 0}
+.list li{padding:14px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-weight:700}
+.list span{color:var(--ink-2);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px}
+
+.contact{background:var(--ink);color:#fff;border-radius:20px;padding:52px 46px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin:16px 0 40px}
+.contact h2{color:#fff}
+.contact p{color:#BFD3CC;margin:14px 0 0}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{font-size:13.5px;color:#9DB8AF}
+.contact dd{margin:2px 0 0;font-size:18px;font-weight:700}
+.contact a{color:#fff}
+footer{padding:0 0 40px;font-size:14px;color:var(--ink-2)}
+
+@media (max-width:960px){
+  .hero-text,.split,.contact{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr 1fr}
+  .role{grid-template-columns:1fr;gap:8px}
+  .top nav{display:none}
+  section{padding:64px 0}
+}
+@media (max-width:700px){
+  .track{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .track::before{display:none}
+  .panel{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr}
+  .life{padding:20px 14px}
+  .contact{padding:36px 22px}
+}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>Miriam George</b>
+    <nav aria-label="Sections">
+      <a href="#fit">Role fit</a>
+      <a href="#tracker">Trackers</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Account Administrator, Workforce Solutions</h1>
+      <div>
+        <p class="intro">I'm an administration and operations coordinator in Dubai. I keep records accurate, trackers up to date and requests moving within SLA, so every employee on a key account gets the service they expect.</p>
+        <div class="btns">
+          <a class="btn solid" href="mailto:geomiriam@outlook.com?subject=Account%20Administrator%20-%20Workforce%20Solutions">Email me</a>
+          <a class="btn line" href="#experience">See my experience</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="life" aria-labelledby="life-title">
+      <div class="life-head">
+        <h3 id="life-title">The employee lifecycle this role supports</h3>
+        <span>Select a stage to see the duty and my nearest experience</span>
+      </div>
+      <ol class="track" role="tablist" aria-label="Employee lifecycle stages">
+        <li><button class="stage" role="tab" data-i="0" data-kind="have" aria-selected="true"><span class="dot">1</span><span class="lbl">Hiring admin</span><span class="mini">Offer letters, folders</span></button></li>
+        <li><button class="stage" role="tab" data-i="1" data-kind="have" aria-selected="false"><span class="dot">2</span><span class="lbl">Onboarding</span><span class="mini">Documents, mobilization</span></button></li>
+        <li><button class="stage" role="tab" data-i="2" data-kind="learn" aria-selected="false"><span class="dot">3</span><span class="lbl">Visa &amp; medical</span><span class="mini">Applications, passes</span></button></li>
+        <li><button class="stage" role="tab" data-i="3" data-kind="have" aria-selected="false"><span class="dot">4</span><span class="lbl">Records &amp; requests</span><span class="mini">Fusion, EBS, ESS</span></button></li>
+        <li><button class="stage" role="tab" data-i="4" data-kind="learn" aria-selected="false"><span class="dot">5</span><span class="lbl">Payroll inputs</span><span class="mini">Joiners, leave, bank</span></button></li>
+        <li><button class="stage" role="tab" data-i="5" data-kind="have" aria-selected="false"><span class="dot">6</span><span class="lbl">Renewals &amp; offboarding</span><span class="mini">Ageing, cancellations</span></button></li>
+      </ol>
+      <div class="panel" role="tabpanel" aria-live="polite">
+        <div class="box"><h4>What the role needs</h4><p id="need"></p></div>
+        <div class="box me" id="mebox"><h4 id="mehead">Where I've done this</h4><p id="me"></p></div>
+      </div>
+      <div class="legend"><span><i></i>Done similar work</span><span><i class="l"></i>New to me, ready to learn</span></div>
+    </div>
+  </div>
+
+  <section id="fit">
+    <h2>How I match each part of the role</h2>
+    <div class="fit">
+      <article><span class="area">Financial</span><h3>Accuracy with money</h3><ul><li>Three-way matched invoices, POs and delivery notes in Oracle and SAP</li><li>Handled petty cash and checked expense claims</li></ul></article>
+      <article><span class="area">Customer</span><h3>Requests within SLA</h3><ul><li>First point of contact for managers and field teams in five countries</li><li>Onboarded participants end to end</li></ul></article>
+      <article><span class="area">Process</span><h3>Records and trackers</h3><ul><li>Accurate, confidential records in Salesforce CRM and SharePoint</li><li>Built the team's SharePoint filing system from scratch</li></ul></article>
+      <article><span class="area">Innovation</span><h3>Cleaner data, less manual work</h3><ul><li>Data dump management and cleansing before reporting</li><li>Power Automate flows that cut re-entry</li></ul></article>
+    </div>
+  </section>
+
+  <section id="tracker">
+    <h2>A tracker that catches ageing cases early</h2>
+    <p class="lede">The kind of tracker I keep for every request, so nothing ages past its due date without someone knowing.</p>
+    <div class="tracker">
+      <div class="tracker-head"><b>Employee service requests</b><span>Illustrative data</span></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Request</th><th scope="col">Type</th><th scope="col">Age (days)</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>ESR-2041</td><td>Bank details update</td><td>1</td><td><span class="pill ok">Closed in SLA</span></td></tr>
+            <tr><td>ESR-2047</td><td>NOC letter</td><td>2</td><td><span class="pill ok">Closed in SLA</span></td></tr>
+            <tr><td>ESR-2052</td><td>Medical insurance addition</td><td>3</td><td><span class="pill due">In progress</span></td></tr>
+            <tr class="esc"><td>ESR-2033</td><td>Visa renewal documents</td><td>9</td><td><span class="pill age">Ageing, escalated</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">Request types are taken from the role description. The figures are examples, not real cases.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="xp">
+      <article class="role">
+        <div><div class="when">Aug 2025 to Jul 2026</div><p class="org">Emerson, Lifecycle Services MEA (Flow Control), Dubai</p></div>
+        <div>
+          <h3>Education Services Coordinator, Operations &amp; Planning</h3>
+          <ul>
+            <li>Maintained participant and training records across five MEA countries, accurate and audit-ready.</li>
+            <li>Coordinated onboarding onto training programmes, from document collection to record updates.</li>
+            <li>Kept operational trackers in Excel and escalated ageing cases before deadlines.</li>
+            <li>Cleaned and standardised raw data exports to improve data quality.</li>
+            <li>Created the team's SharePoint site with structured e-filing.</li>
+          </ul>
+          <h4>Procurement Officer (cover)</h4>
+          <ul><li>Raised POs in Oracle, matched invoices in Oracle and SAP, and handled petty cash and expense claims.</li></ul>
+        </div>
+      </article>
+      <article class="role">
+        <div><div class="when">Mar 2025 to Aug 2025</div><p class="org">Digitizer Marketing Management, Dubai</p></div>
+        <div>
+          <h3>Sales &amp; Marketing Coordinator, Administrative &amp; Reporting Support</h3>
+          <ul>
+            <li>Maintained business records and CRM information for accurate tracking.</li>
+            <li>Coordinated administrative requirements across finance and sales teams.</li>
+            <li>Followed up on pending information and kept records organised.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <h2>Education</h2>
+        <ul class="list">
+          <li><b>Master of Business Administration (MBA) in International Business, with focus on Service Operations and Marketing Management</b><span>Manipal Academy of Higher Education, Dubai, 2025. Exchange semester at MILA University, Malaysia.</span></li>
+          <li><b>Bachelor of Business Administration (BBA) in International Business and Economics</b><span>Madonna University, 2022</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools and languages</h2>
+        <div class="chips">
+          <span>Excel</span><span>Pivot tables</span><span>Power Query</span><span>Word</span><span>Outlook</span><span>SharePoint</span><span>Oracle</span><span>SAP</span><span>Salesforce CRM</span><span>Power BI</span><span>Power Automate</span>
+        </div>
+        <ul class="list">
+          <li><b>Languages</b><span>English (professional), Hindi (intermediate), Arabic and French (beginner)</span></li>
+          <li><b>Also</b><span>UAE driving license. Comfortable with shift work.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I'm based in Dubai and available to start immediately.</p>
+    </div>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:geomiriam@outlook.com">geomiriam@outlook.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+971509382156">+971 50 938 2156</a></dd></div>
+      <div><dt>Location</dt><dd>Dubai, UAE</dd></div>
+    </dl>
+  </div>
+  </main>
+  <footer>Miriam George, 2026</footer>
+</div>
+<script>
+const data=[
+ ['Process VRF/CRF requests and offer letters, create employee folders and complete e-filing.','Set up the team’s SharePoint site with structured folders and e-filing for training and service records.'],
+ ['Support onboarding and mobilization projects, collecting and checking onboarding documents.','Onboarded participants onto training programmes across five countries, from registration forms and documents to confirmations.'],
+ ['Coordinate medical scheduling, visa applications, passes and insurance, accurately and on time.','This is new to me. I’m organised, careful with documents, and ready to learn your process quickly.'],
+ ['Maintain employee records in Fusion and EBS, and keep ESS, mobilization and grievance trackers current.','Kept records accurate in Salesforce CRM and SharePoint, ran Excel trackers, and cleaned data dumps before reporting.'],
+ ['Coordinate payroll inputs: new joiners, leavers, leave records, increments, allowances and bank details.','New to me as payroll, though I checked financial documents with Finance and handled claims and petty cash.'],
+ ['Manage renewals and cancellations, and escalate ageing cases before they affect employees.','Tracked every request daily and escalated delays to management before deadlines were missed.']
+];
+const tabs=[...document.querySelectorAll('.stage')],need=document.getElementById('need'),me=document.getElementById('me'),box=document.getElementById('mebox'),head=document.getElementById('mehead');
+function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+ need.textContent=data[i][0];me.textContent=data[i][1];
+ const learn=tabs[i].dataset.kind==='learn';box.classList.toggle('learn',learn);head.textContent=learn?'Where I stand':'Where I’ve done this';}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();show(n);}})});
+show(0);
+</script>
+</body>
+</html>
